@@ -745,7 +745,7 @@
   <script>
   /* ── גלריית 100 הימים ── */
   (function(){
-    // תמונה 100 נפתחת ב־06.12.2026 בשעה 18:00, ותמונה 1 (האחרונה) ב־15.03.2027 בשעה 18:00
+    // תמונה 1 נפתחת ב־7.12.2026 בחצות (שעון ישראל), תמונה 100 ביום החתונה 16.03.2027
      //var START = new Date("2025-12-07T00:00:00+02:00").getTime();
     var START = new Date("2026-12-06T18:00:00+02:00").getTime();
     var TOTAL = 100, DAY = 86400000;
@@ -799,7 +799,7 @@
     }
 
 
-    // המספור המוצג ושמות הקבצים יורדים מ־100 ל־1.
+    // המספור המוצג יורד מ־100 ל־1; שמות הקבצים נשארים 1 עד 100.
     function displayNum(n){ return TOTAL - n + 1; }
 
     function opened(){
@@ -863,12 +863,11 @@
         // b.setAttribute("aria-label", "תמונה " + n + " נעולה");
         // b.innerHTML = '<span class="daily-in"><span>' + n + '</span><span class="daily-lock">' + LOCK + "</span></span>";
         // b.onclick = function(){ toast("תמונה " + n + " תיפתח ב־" + label(n)); };
-        var unlockCaption = "תיפתח ב־" + hebrewDayMonth(n) + " בשעה 18:00";
-b.setAttribute("aria-label", "תמונה " + displayNum(n) + " נעולה — " + unlockCaption);
+        b.setAttribute("aria-label", "תמונה " + displayNum(n) + " נעולה — תיפתח ב־" + hebrewDayMonth(n));
 b.innerHTML =
-  '<span class="daily-in"><span>' + displayNum(n) + '</span><span class="daily-heb">' + unlockCaption + "</span></span>";
+  '<span class="daily-in"><span>' + displayNum(n) + '</span><span class="daily-heb">' + hebrewDayMonth(n) + "</span></span>";
 b.onclick = function () {
-  toast("תמונה " + displayNum(n) + " " + unlockCaption + " (" + label(n) + ")");
+  toast("תמונה " + displayNum(n) + " תיפתח ב־" + hebrewDayMonth(n) + " בשעה 18:00 (" + label(n) + ")");
 };
       }
       return b;
@@ -912,7 +911,7 @@ b.onclick = function () {
         el = document.createElement("video");
         el.controls = true; el.playsInline = true; el.preload = "metadata"; el.src = f;
       } else {
-        el = new Image(); el.alt = "תמונה " + displayNum(n); el.src = f;
+        el = new Image(); el.alt = "תמונה " + n; el.src = f;
       }
         el.onerror = function(){
           stage.textContent = "";
