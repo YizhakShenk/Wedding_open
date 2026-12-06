@@ -863,11 +863,12 @@
         // b.setAttribute("aria-label", "תמונה " + n + " נעולה");
         // b.innerHTML = '<span class="daily-in"><span>' + n + '</span><span class="daily-lock">' + LOCK + "</span></span>";
         // b.onclick = function(){ toast("תמונה " + n + " תיפתח ב־" + label(n)); };
-        b.setAttribute("aria-label", "תמונה " + displayNum(n) + " נעולה — תיפתח ב־" + hebrewDayMonth(n));
+        var unlockCaption = "תיפתח ב־" + hebrewDayMonth(n) + " בשעה 18:00";
+b.setAttribute("aria-label", "תמונה " + displayNum(n) + " נעולה — " + unlockCaption);
 b.innerHTML =
-  '<span class="daily-in"><span>' + displayNum(n) + '</span><span class="daily-heb">' + hebrewDayMonth(n) + "</span></span>";
+  '<span class="daily-in"><span>' + displayNum(n) + '</span><span class="daily-heb">' + unlockCaption + "</span></span>";
 b.onclick = function () {
-  toast("תמונה " + displayNum(n) + " תיפתח ב־" + hebrewDayMonth(n) + " (" + label(n) + ")");
+  toast("תמונה " + displayNum(n) + " " + unlockCaption + " (" + label(n) + ")");
 };
       }
       return b;
